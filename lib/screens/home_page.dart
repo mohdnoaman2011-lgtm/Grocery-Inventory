@@ -90,22 +90,6 @@ class HomePage extends StatelessWidget {
                     ]),
                   ),
                 ),
-              const SizedBox(height: 12),
-              ActionCard(
-                icon: Icons.add_circle,
-                title: tr('newCount'),
-                subtitle: tr('newCountSub'),
-                colors: const [Color(0xFF12483A), Color(0xFF2E9E78)],
-                onTap: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const NewCountPage())),
-              ),
-              const SizedBox(height: 12),
-              ActionCard(
-                icon: Icons.history,
-                title: tr('pastCounts'),
-                subtitle: tr('pastCountsSub'),
-                colors: const [Color(0xFF2B8A6C), Color(0xFF52B596)],
-                onTap: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const CountsHistoryPage())),
-              ),
               if (!empty) ...[
                 const SizedBox(height: 12),
                 IntrinsicHeight(
@@ -122,6 +106,22 @@ class HomePage extends StatelessWidget {
                   ]),
                 ),
               ],
+              const SizedBox(height: 12),
+              ActionCard(
+                icon: Icons.add_circle,
+                title: tr('newCount'),
+                subtitle: tr('newCountSub'),
+                colors: const [Color(0xFF12483A), Color(0xFF2E9E78)],
+                onTap: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const NewCountPage())),
+              ),
+              const SizedBox(height: 12),
+              ActionCard(
+                icon: Icons.history,
+                title: tr('pastCounts'),
+                subtitle: tr('pastCountsSub'),
+                colors: const [Color(0xFF2B8A6C), Color(0xFF52B596)],
+                onTap: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => const CountsHistoryPage())),
+              ),
             ]),
           ),
         );

@@ -20,22 +20,19 @@ class HomePage extends StatelessWidget {
 
         Widget mini(IconData icon, String k, num v, Color tint) => Expanded(
               child: Surface(
-                radius: 20,
-                padding: const EdgeInsets.all(12),
-                child: Row(children: [
+                radius: 22,
+                padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Container(
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(color: tint.withAlpha(38), shape: BoxShape.circle),
                     child: Icon(icon, color: tint, size: 20),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      CountUp(v, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.2)),
-                      Text(tr(k), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, height: 1.25, color: cs.onSurfaceVariant)),
-                    ]),
-                  ),
+                  const SizedBox(height: 12),
+                  CountUp(v, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.1)),
+                  const SizedBox(height: 4),
+                  Text(tr(k), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, height: 1.3, color: cs.onSurfaceVariant)),
                 ]),
               ),
             );
@@ -95,13 +92,9 @@ class HomePage extends StatelessWidget {
                 IntrinsicHeight(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     mini(Icons.category_outlined, 'totalItems', state.products.length, cs.primary),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     mini(Icons.trending_down, 'lowStock', state.count((s) => s == Status.low), Status.low.fg(br)),
-                  ]),
-                ),
-                const SizedBox(height: 12),
-                IntrinsicHeight(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    const SizedBox(width: 10),
                     mini(Icons.event_busy, 'expiryAlerts', state.count((s) => s == Status.expiring || s == Status.expired), Status.expired.fg(br)),
                   ]),
                 ),

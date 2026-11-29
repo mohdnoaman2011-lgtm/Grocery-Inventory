@@ -9,10 +9,10 @@ import '../models/product.dart';
 import '../models/stock_count.dart';
 import '../utils.dart';
 
-/// يبني ملف PDF لتقرير المخزون. الخط DejaVu مضمّن في التطبيق لدعم العربية.
+/// يبني ملف PDF لتقرير المخزون. خط Cairo مضمّن في التطبيق (مع إضافة أشكال الحروف المعزولة إلى جدول الخط ليقرأها مُنشئ PDF).
 Future<Uint8List> buildReportPdf() async {
-  final font = pw.Font.ttf(await rootBundle.load('assets/fonts/DejaVuSans.ttf'));
-  final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/DejaVuSans-Bold.ttf'));
+  final font = pw.Font.ttf(await rootBundle.load('assets/fonts/Cairo-Regular.ttf'));
+  final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Cairo-Bold.ttf'));
   final dir = state.isAr ? pw.TextDirection.rtl : pw.TextDirection.ltr;
 
   const green = PdfColor.fromInt(0xFF1F6F54);

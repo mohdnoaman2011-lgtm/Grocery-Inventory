@@ -8,6 +8,7 @@ import '../models/categories.dart';
 import '../models/product.dart';
 import '../models/stock_count.dart';
 import '../utils.dart';
+import '../services/report_pdf.dart';
 import '../widgets/status_chip.dart';
 import '../widgets/ui.dart';
 import 'counts_history_page.dart';
@@ -40,6 +41,22 @@ class ReportsPage extends StatelessWidget {
       final path = await FilePicker.platform.saveFile(
         dialogTitle: tr('rpExport'),
         fileName: 'inventory_report_${fmtDate(DateTime.now()).replaceAll('/', '-')}.csv',
+        bytes: bytes,
+        type: FileType.any,
+      );
+      if (path != null) m.showSnackBar(SnackBar(content: Text(tr('saved'))));
+    } catch (e) {
+      m.showSnackBar(SnackBar(content: Text('$e')));
+    }
+  }
+
+  Future<void> _exportPdf(BuildContext c) async {
+    final m = ScaffoldMessenger.of(c);
+    try {
+      final bytes = await buildReportPdf();
+      final path = await FilePicker.platform.saveFile(
+        dialogTitle: tr('rpPdf'),
+        fileName: 'inventory_report_${fmtDate(DateTime.now()).replaceAll('/', '-')}.pdf',
         bytes: bytes,
         type: FileType.any,
       );
@@ -134,14 +151,29 @@ class ReportsPage extends StatelessWidget {
         return Scaffold(
           body: SafeArea(
             child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 24), children: [
-              Row(children: [
-                Expanded(child: Text(tr('reports'), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800))),
-                IconButton.filledTonal(
-                  tooltip: tr('rpExport'),
-                  onPressed: ps.isEmpty ? null : () => _export(c),
-                  icon: const Icon(Icons.file_download_outlined),
-                ),
-              ]),
+              Text(tr('reports'), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+              if (ps.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Row(children: [
+                  Expanded(
+                    flex: 3,
+                    child: FilledButton.icon(
+                      onPressed: () => _exportPdf(c),
+                      icon: const Icon(Icons.picture_as_pdf_outlined),
+                      label: Text(tr('rpPdf')),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: OutlinedButton.icon(
+                      onPressed: () => _export(c),
+                      icon: const Icon(Icons.table_chart_outlined),
+                      label: const Text('CSV'),
+                    ),
+                  ),
+                ]),
+              ],
               if (ps.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 80),

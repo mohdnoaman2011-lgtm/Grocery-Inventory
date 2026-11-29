@@ -110,7 +110,11 @@ class ReportsPage extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(tr(k), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, height: 1.3, color: cs.onSurfaceVariant)),
                   const SizedBox(height: 6),
-                  CountUp(v, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: CountUp(v, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
+                  ),
                 ]),
               ),
             );
@@ -186,13 +190,15 @@ class ReportsPage extends StatelessWidget {
               else ...[
                 section(
                   'rpSummary',
-                  Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    tile('stockValue', total),
-                    const SizedBox(width: 10),
-                    tile('saleValue', saleValue),
-                    const SizedBox(width: 10),
-                    tile('profit', state.profit, color: Status.ok.fg(br)),
-                  ]),
+                  IntrinsicHeight(
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      tile('stockValue', total),
+                      const SizedBox(width: 10),
+                      tile('saleValue', saleValue),
+                      const SizedBox(width: 10),
+                      tile('profit', state.profit, color: Status.ok.fg(br)),
+                    ]),
+                  ),
                 ),
                 section(
                   'rpByCat',

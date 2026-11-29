@@ -27,7 +27,7 @@ Future<Uint8List> buildReportPdf() async {
         style: pw.TextStyle(font: b ? bold : font, fontSize: size, color: color),
       );
   pw.Widget row(List<pw.Widget> kids) =>
-      pw.Row(textDirection: dir, crossAxisAlignment: pw.CrossAxisAlignment.center, children: kids);
+      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.center, children: kids);
   pw.Widget h2(String k) => pw.Padding(
         padding: const pw.EdgeInsets.only(top: 16, bottom: 6),
         child: t(tr(k), size: 13.5, b: true, color: green),
@@ -71,7 +71,7 @@ Future<Uint8List> buildReportPdf() async {
         pw.Expanded(flex: 2, child: t(fmt(e.value), b: true)),
         pw.Expanded(
           flex: 3,
-          child: pw.Row(textDirection: dir, children: [
+          child: pw.Row(children: [
             pw.Container(width: w * f, height: 6, color: green),
             pw.Container(width: w * (1 - f), height: 6, color: light),
           ]),

@@ -37,3 +37,29 @@ Future<String?> pickCategory(BuildContext context, String current) {
     ),
   );
 }
+
+/// قائمة سفلية لاختيار وحدة المنتج (قطعة، علبة، كرتونة ...). ترجع الوحدة المختارة أو null.
+Future<String?> pickUnit(BuildContext context, String current) {
+  return showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (ctx) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.78),
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.only(bottom: 12), children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: Text(tr('chooseUnit'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+          ),
+          for (final u in kUnits)
+            ListTile(
+              title: Text(unitLabel(u), style: const TextStyle(fontWeight: FontWeight.w600)),
+              trailing: u == current ? const Icon(Icons.check_circle, color: kGreen) : null,
+              onTap: () => Navigator.pop(ctx, u),
+            ),
+        ]),
+      ),
+    ),
+  );
+}

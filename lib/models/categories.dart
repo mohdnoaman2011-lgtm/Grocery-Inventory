@@ -38,5 +38,20 @@ const _icons = <String, IconData>{
   'العناية الشخصية': Icons.spa_outlined,
 };
 
+/// وحدات القياس المتاحة عند إضافة منتج (تُحفظ بالعربية).
+const kUnits = <String>['قطعة', 'علبة', 'كرتونة', 'باكت', 'صندوق', 'لفة', 'كيس'];
+
+const _unitsEn = <String, String>{
+  'قطعة': 'Piece',
+  'علبة': 'Box',
+  'كرتونة': 'Carton',
+  'باكت': 'Packet',
+  'صندوق': 'Crate',
+  'لفة': 'Roll',
+  'كيس': 'Bag',
+};
+
+String unitLabel(String u) => state.isAr ? u : (_unitsEn[u] ?? u);
+
 String categoryLabel(String k) => state.isAr ? k : (_en[k] ?? k);
 IconData categoryIcon(String k) => _icons[k] ?? Icons.category_outlined;

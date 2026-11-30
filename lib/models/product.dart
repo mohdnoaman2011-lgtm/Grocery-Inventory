@@ -40,6 +40,7 @@ class Product {
   double cost, price;
   DateTime? expiry;
   String? imagePath, barcode;
+  String unit;
 
   Product({
     required this.id,
@@ -52,6 +53,7 @@ class Product {
     this.expiry,
     this.imagePath,
     this.barcode,
+    this.unit = 'قطعة',
   });
 
   Status get status {
@@ -68,7 +70,7 @@ class Product {
         'id': id, 'name': name, 'category': category, 'qty': qty,
         'minQty': minQty, 'cost': cost, 'price': price,
         'expiry': expiry?.toIso8601String(),
-        'imagePath': imagePath, 'barcode': barcode,
+        'imagePath': imagePath, 'barcode': barcode, 'unit': unit,
       };
 
   factory Product.fromJson(Map<String, dynamic> j) => Product(
@@ -76,6 +78,6 @@ class Product {
         qty: j['qty'], minQty: j['minQty'],
         cost: (j['cost'] as num).toDouble(), price: (j['price'] as num).toDouble(),
         expiry: j['expiry'] == null ? null : DateTime.parse(j['expiry']),
-        imagePath: j['imagePath'], barcode: j['barcode'],
+        imagePath: j['imagePath'], barcode: j['barcode'], unit: j['unit'] ?? 'قطعة',
       );
 }

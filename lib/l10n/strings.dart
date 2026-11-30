@@ -58,6 +58,8 @@ const _s = <String, List<String>>{
   'appLock': ['قفل التطبيق برمز سري', 'App PIN lock'],
   'biometric': ['الدخول بالبصمة', 'Fingerprint login'],
   'done': ['تم', 'Done'],
+  'unit': ['الوحدة', 'Unit'],
+  'chooseUnit': ['اختر الوحدة', 'Choose a unit'],
   'rpPdf': ['حفظ التقرير PDF', 'Save report as PDF'],
   'rpGenerated': ['تاريخ التقرير', 'Report date'],
   'rpProducts': ['قائمة المنتجات', 'Product list'],

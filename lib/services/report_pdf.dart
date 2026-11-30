@@ -55,7 +55,7 @@ Future<Uint8List> buildReportPdf() async {
           padding: const pw.EdgeInsets.all(10),
           decoration: pw.BoxDecoration(color: light, borderRadius: pw.BorderRadius.all(pw.Radius.circular(8))),
           child: pw.Column(
-            crossAxisAlignment: state.isAr ? pw.CrossAxisAlignment.end : pw.CrossAxisAlignment.start,
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [t(label, size: 9.5, color: muted), pw.SizedBox(height: 4), t(v, size: 15, b: true, color: color)],
           ),
         ),
@@ -104,7 +104,7 @@ Future<Uint8List> buildReportPdf() async {
         child: row([
           cell(c[0], 5, b: head, color: head ? PdfColors.white : null),
           cell(c[1], 4, b: head, color: head ? PdfColors.white : null),
-          cell(c[2], 2, b: head, color: head ? PdfColors.white : null),
+          cell(c[2], 3, b: head, color: head ? PdfColors.white : null),
           cell(c[3], 2, b: head, color: head ? PdfColors.white : null),
           cell(c[4], 3, b: head, color: head ? PdfColors.white : null),
           cell(c[5], 3, b: head, color: head ? PdfColors.white : null),
@@ -135,15 +135,15 @@ Future<Uint8List> buildReportPdf() async {
         pw.Divider(color: green, thickness: 1.2),
         h2('rpSummary'),
         row([
-          box(tr('profit'), fmt(state.profit), color: green),
-          box(tr('saleValue'), fmt(saleValue)),
           box(tr('stockValue'), fmt(value)),
+          box(tr('saleValue'), fmt(saleValue)),
+          box(tr('profit'), fmt(state.profit), color: green),
         ]),
         h2('rpByCat'),
         for (final e in cats) catRow(e),
         h2('rpStatus'),
         row([
-          for (final s in Status.values.reversed)
+          for (final s in Status.values)
             pw.Expanded(child: t('${s.label}: ${ps.where((p) => p.status == s).length}', b: true)),
         ]),
         if (low.isNotEmpty) ...[h2('rpLow'), for (final p in low.take(15)) listRow(p)],
@@ -163,13 +163,14 @@ Future<Uint8List> buildReportPdf() async {
             pw.SizedBox(width: 14),
             t('${tr('rpSurplus')}: ${last.surplusUnits}', color: amber),
           ]),
+        pw.NewPage(),
         h2('rpProducts'),
         tableRow([tr('name'), tr('category'), tr('qty'), tr('price'), tr('stockValue'), state.isAr ? 'الحالة' : 'Status'], head: true),
         for (final p in sorted)
           tableRow([
             p.name,
             p.category.isEmpty ? tr('uncategorized') : categoryLabel(p.category),
-            '${p.qty}',
+            '${p.qty} ${unitLabel(p.unit)}',
             fmtNum(p.price),
             fmt(p.cost * p.qty),
             p.status.label,

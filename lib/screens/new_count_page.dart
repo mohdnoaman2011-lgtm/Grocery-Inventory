@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import '../l10n/strings.dart';
+import '../models/categories.dart';
 import '../models/product.dart';
 import '../models/stock_count.dart';
 import '../widgets/ui.dart';
@@ -106,7 +107,7 @@ class _NewCountPageState extends State<NewCountPage> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                Text('${tr('systemQty')}: ${p.qty}', style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
+                Text('${tr('systemQty')}: ${p.qty} ${unitLabel(p.unit)}', style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
                 if (c != null) diffChip(c - p.qty),
               ]),
             ),

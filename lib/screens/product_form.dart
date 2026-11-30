@@ -33,6 +33,7 @@ class _ProductFormState extends State<ProductForm> {
   late DateTime? expiry = p?.expiry;
   late final barcode = TextEditingController(text: p?.barcode);
   late String? image = p?.imagePath;
+  late String unit = p?.unit ?? kUnits.first;
 
   InputDecoration deco({Widget? suffix}) => InputDecoration(
         filled: true,
@@ -211,6 +212,21 @@ class _ProductFormState extends State<ProductForm> {
           ]),
       );
 
+  Widget unitField() => labeled(
+        'unit',
+        InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () async {
+            final v = await pickUnit(context, unit);
+            if (v != null) setState(() => unit = v);
+          },
+          child: InputDecorator(
+            decoration: deco(suffix: const Icon(Icons.keyboard_arrow_down)),
+            child: Text(unitLabel(unit)),
+          ),
+        ),
+      );
+
   Future<void> pickDate() async {
     final n = DateTime.now();
     final d = await showDatePicker(
@@ -234,6 +250,7 @@ class _ProductFormState extends State<ProductForm> {
       price: double.parse(price.text),
       expiry: expiry,
       imagePath: image,
+      unit: unit,
       barcode: barcode.text.trim().isEmpty ? null : barcode.text.trim(),
     ));
     Navigator.pop(context);
@@ -258,6 +275,8 @@ class _ProductFormState extends State<ProductForm> {
                 field(name, 'name'),
                 const SizedBox(height: 16),
                 categoryField(),
+                const SizedBox(height: 14),
+                unitField(),
               ]),
             ),
             const SizedBox(height: 14),

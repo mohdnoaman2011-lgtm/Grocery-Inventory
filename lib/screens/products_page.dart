@@ -95,7 +95,7 @@ class _ProductsPageState extends State<ProductsPage> {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                    Text(p.category.isEmpty ? tr('uncategorized') : categoryLabel(p.category),
+                    Text('${p.category.isEmpty ? tr('uncategorized') : categoryLabel(p.category)} · ${p.qty} ${unitLabel(p.unit)}',
                         style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant)),
                     if (p.barcode != null)
                       Padding(

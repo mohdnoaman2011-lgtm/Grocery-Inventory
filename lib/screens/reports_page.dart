@@ -20,14 +20,14 @@ class ReportsPage extends StatelessWidget {
   String _csv() {
     String q(Object? v) => '"${(v ?? '').toString().replaceAll('"', '""')}"';
     final head = [
-      tr('name'), tr('category'), state.isAr ? 'الباركود' : 'Barcode', tr('qty'), tr('min'),
+      tr('name'), tr('category'), state.isAr ? 'الباركود' : 'Barcode', tr('qty'), tr('unit'), tr('min'),
       tr('cost'), tr('price'), tr('stockValue'), tr('expiry'), state.isAr ? 'الحالة' : 'Status',
     ];
     final rows = <String>[head.map(q).join(',')];
     final list = [...state.products]..sort((a, b) => a.name.compareTo(b.name));
     for (final p in list) {
       rows.add([
-        p.name, categoryLabel(p.category), p.barcode ?? '', p.qty, p.minQty, p.cost, p.price,
+        p.name, categoryLabel(p.category), p.barcode ?? '', p.qty, unitLabel(p.unit), p.minQty, p.cost, p.price,
         p.cost * p.qty, p.expiry == null ? '' : fmtDate(p.expiry!), p.status.label,
       ].map(q).join(','));
     }
